@@ -5,7 +5,7 @@
 
 〔ゲーム画面のスクリーンショット：`![ゲーム画面](https://github.com/rathiko/portfolio/blob/main/NewMoon/Docs/GamePlay_NewMoon.png)
 
-- **プレイ動画**：〔YouTube限定公開のURL〕
+- **プレイ動画**：〔https://youtu.be/T0Gcy8XtByw%E3%80%95〕
 - **説明資料**：[Docs/〔提出作品説明②_NewMoon〕.pdf](https://github.com/rathiko/portfolio/blob/main/NewMoon/Docs/%E6%8F%90%E5%87%BA%E4%BD%9C%E5%93%81%E8%AA%AC%E6%98%8E%E2%91%A1_NewMoon.pdf)
 
 ## 概要
@@ -23,7 +23,7 @@
 
 ## 見てほしいコード
 
-[ZeroGMotionComponent.h](\Portfolio_README\NewMoon\Source_ゲーム作品②_NewMoon\NewMoon) / [ZeroGMotionComponent.cpp](https://github.com/rathiko/portfolio/blob/main/NewMoon/Source_%E3%82%B2%E3%83%BC%E3%83%A0%E4%BD%9C%E5%93%81%E2%91%A1_NewMoon/NewMoon/ZeroGMotionComponent.cpp)
+[ZeroGMotionComponent.h](https://github.com/rathiko/portfolio/blob/main/NewMoon/Source_%E3%82%B2%E3%83%BC%E3%83%A0%E4%BD%9C%E5%93%81%E2%91%A1_NewMoon/NewMoon/ZeroGMotionComponent.h) / [ZeroGMotionComponent.cpp](https://github.com/rathiko/portfolio/blob/main/NewMoon/Source_%E3%82%B2%E3%83%BC%E3%83%A0%E4%BD%9C%E5%93%81%E2%91%A1_NewMoon/NewMoon/ZeroGMotionComponent.cpp)
 
 | 関数 | 内容 |
 |---|---|
