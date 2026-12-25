@@ -25,7 +25,7 @@
 
 | フォルダ | 内容 |
 |---|---|
-| [01_WeakField](Portfolio_README\BlackHole-Simulation\01_WeakField) | 弱い重力場の近似（点質量のレンズ方程式）による画像変換 |
+| [01_WeakField](BlackHole-Simulation/01_WeakField/BHGravityLens/BHGravityLens/BHGravityLens.cpp) | 弱い重力場の近似（点質量のレンズ方程式）による画像変換 |
 | [02_StrongField](Portfolio_README\BlackHole-Simulation\02_StrongField) | 光の軌道方程式をRK4で積分するレイトレーシング（降着円盤・赤方偏移・アニメーション） |
 
 ## 見てほしいコード
