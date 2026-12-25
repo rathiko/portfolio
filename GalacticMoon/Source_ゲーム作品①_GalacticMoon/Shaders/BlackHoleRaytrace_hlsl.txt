@@ -1,0 +1,200 @@
+// The below expression will get compiled
+// into the output of this node
+
+float3 Dist = CamPos - BHPos;
+float r0 = length(Dist) / UnitCM;
+float rin = 6.f;
+float rout = 18.f;
+float3 camHat = normalize(Dist);
+float uH = 0.5;
+float uEsc = 1.0 / (10.0 * r0);
+
+// 光子の軌道面を張る
+const float cosRa = dot(Dir, camHat);
+const float sinRa = sqrt(max(1.0 - cosRa * cosRa, 1e-14));
+const float3 tHat = (1.0 / sinRa) * (Dir - cosRa * camHat);
+
+// 初期条件
+float sqrtF = sqrt(1 - 2.0 / r0);
+float u = 1.0 / r0;
+float up_ = -cosRa * sqrtF / (r0 * sinRa);
+float phi = 0.0;
+int maxsteps = 500;
+float h0 = 0.03;
+int result = 2;
+float cr = 0, cg = 0, cb = 0;
+float T_max = 0.488 * T_Scale;
+float b = r0 * sinRa / sqrtF;
+float3 n = cross(camHat, tHat);
+float bz = -b * n.z;
+
+float3 accum = float3(0, 0, 0);
+float transmit = 1.0;
+
+// -------- RK4で光子の軌道を更新 --------
+[loop]
+for (int i = 0; i < maxsteps; ++i) {
+    float r = 1.0 / u;
+    const float h = h0 / (1.0 + 6.0 * u * u);
+    float z_Old = r * (cos(phi) * camHat.z + sin(phi) * tHat.z);
+    float r_Old = r;
+    float phi_Old = phi;
+	// 1ステップ前の情報を保存
+
+	// k1
+    float k1u, k1p;
+    k1u = up_;
+    k1p = -u + 3.0 * u * u;
+
+	// k2
+	float u2, p2, k2u, k2p;
+    u2 = u + 0.5 * h * k1u;
+    p2 = up_ + 0.5 * h * k1p;
+    k2u = p2;
+    k2p = -u2 + 3.0 * u2 * u2;
+
+	// k3
+	float u3, p3, k3u, k3p;
+    u3 = u + 0.5 * h * k2u;
+    p3 = up_ + 0.5 * h * k2p;
+    k3u = p3;
+    k3p = -u3 + 3.0 * u3 * u3;
+
+	// k4
+	float u4, p4, k4u, k4p;
+    u4 = u + h * k3u;
+    p4 = up_ + h * k3p;
+    k4u = p4;
+    k4p = -u4 + 3.0 * u4 * u4;
+
+	u += (k1u + 2.0 * k2u + 2.0 * k3u + k4u) * (h / 6.0);
+	up_ += (k1p + 2.0 * k2p + 2.0 * k3p + k4p) * (h / 6.0);
+
+	phi += h;
+
+	// 1ステップ更新された情報を保存
+	float r_New = 1.0 / u;
+    float z_New = r_New * (cos(phi) * camHat.z + sin(phi) * tHat.z);
+
+	// -------- 降着円盤と光線の交差を判定 --------
+
+	// 事象の地平面に到達した場合
+	if (u >= uH) {
+		return accum;
+	}
+
+	// 遠方まで脱出した場合
+	if (u <= uEsc) {
+		result = 1;
+        break;
+	}
+
+    // 光線が円盤の平面を横切った場合
+    if (z_Old * z_New < 0) {
+        float Alpha = z_Old / (z_Old - z_New);
+        float r_i = r_Old + (r_New - r_Old) * Alpha;
+        if (rin <= r_i && r_i <= rout) {
+            float phi_hit = phi_Old + (Alpha * h);
+            float3 hit_Pos = r_i * (cos(phi_hit) * camHat + sin(phi_hit) * tHat);
+            float hit_rad = atan2(hit_Pos.y, hit_Pos.x);
+            float aHit = hit_rad;
+            float omega = 1 / sqrt(pow(r_i, 3));
+            float ut = pow(1 - (3 / r_i), -0.5);
+            float g = 1.0 / (ut * (1.0 - bz * omega));
+
+            float phaseA = frac(t / P);
+            float phaseB = frac(t / P + 0.5);
+            float tA = phaseA * P;
+            float tB = phaseB * P;
+
+            float disk_v = log(r_i / rin) * 4;
+
+            float RotA = aHit - omega * tA;
+            float uA = RotA / (2 * PI) * 1;
+            float2 uvA = float2(uA, disk_v);
+            float noiseA = Texture2DSampleLevel(NoiseTex, NoiseTexSampler, uvA, 3).r;
+
+            float RotB = aHit - omega * tB;
+            float uB = RotB / (2 * PI) * 1;
+            float2 uvB = float2(uB, disk_v + 0.5);
+            float noiseB = Texture2DSampleLevel(NoiseTex, NoiseTexSampler, uvB, 3).r;
+
+            //float edgeIn = smoothstep(6.0, 7.0, r_i);
+            //float edgeOut = 1.0 - smoothstep(12.0, 18.0, r_i);
+            //float edge = edgeIn * edgeOut;
+            float edge = 1.0 - smoothstep(12.0, 18.0, r_i);
+
+            float w = 1 - abs(2 * phaseA - 1);
+            float disk_noise = lerp(noiseB, noiseA, w);            
+            float T_disk = T_Scale * pow((rin / r_i), 0.75) * pow((1 - sqrt(rin / r_i)), 0.25);
+            float tmpCalc; 
+            float T_obs = g * T_disk;
+            float Tobs_c = g * T_disk;
+            Tobs_c = clamp(T_obs, 1000.0, 40000.0);
+            float tmp_kelvin = Tobs_c / 100.0;
+
+	        // red
+	        if (tmp_kelvin <= 66) {
+		        cr= 255;
+	        }
+	        else {
+		        tmpCalc = tmp_kelvin - 60;
+		        tmpCalc = 329.698727446 * pow(tmpCalc, -0.1332047592);
+		        cr = tmpCalc;
+                cr = clamp(cr, 0.0, 255.0);
+    	    }
+
+	        // green
+	        if (tmp_kelvin <= 66) {
+		        tmpCalc = tmp_kelvin;
+		        tmpCalc = 99.4708025861 * log(tmpCalc) - 161.1195681661;
+		        cg = tmpCalc;
+                cg = clamp(cg, 0.0, 255.0);
+	        }
+	        else {
+		        tmpCalc = tmp_kelvin - 60;
+		        tmpCalc = 288.1221695283 * pow(tmpCalc, -0.0755148492);
+		        cg = tmpCalc;
+                cg = clamp(cg, 0.0, 255.0);
+	        }
+
+	        // blue
+	        if (tmp_kelvin >= 66) {
+	        	cb = 255;
+	        }
+	        else if (tmp_kelvin <= 19) {
+	        	cb = 0;
+	        }
+	        else{
+	        	tmpCalc = tmp_kelvin - 10;
+		        tmpCalc = 138.5177312231 * log(tmpCalc) - 305.0447927307;
+		
+		        cb = tmpCalc;
+		        cb = clamp(cb, 0.0, 255.0);
+	        }
+	        cr /= 255;
+	        cg /= 255;
+	        cb /= 255;
+
+           float bh_light = pow((T_obs / T_max), 4.0);
+           float3 diskColor = float3(cr, cg, cb) * bh_light * (0.3 + 1.2 * disk_noise * disk_noise) * edge;
+           float alpha = 1.0; //edge; 
+           
+           accum += transmit * diskColor;
+           transmit *= (1.0 - alpha);
+           }
+	    }
+    }
+
+if (result == 1) {
+	float drdphi = -up_ / (u * u);
+	float r = 1.0 / u;
+	float vR = drdphi * cos(phi) - r * sin(phi);
+	float vT = drdphi * sin(phi) + r * cos(phi);
+	float3 escDir = normalize(vR * camHat + vT * tHat);
+    
+    float3 color = TextureCubeSample(Tex, TexSampler, escDir).rgb;
+    return accum + transmit * color;
+}
+
+return accum;
