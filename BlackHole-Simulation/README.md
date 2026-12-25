@@ -59,7 +59,7 @@
 |---|---|---|
 | 01_WeakField | [ShaunFell/Gravitational-Lensing-Visualization](https://github.com/ShaunFell/Gravitational-Lensing-Visualization) | 点質量のレンズ方程式による画像変換の考え方。PythonからC++へ移植・拡張 |
 | 02_StrongField | [YIHnb/schwarzschild-ray-tracer](https://github.com/YIHnb/schwarzschild-ray-tracer) | 光の軌道面と初期条件の求め方、ビネ方程式の数値積分、円盤との交差判定の考え方。C++へ移植し、温度による色・赤方偏移・アニメーションを追加 |
-| [BlackbodyColor.h](BlackHole-Simulation/02_StrongField/Gravitational-Lensing/BlackbodyColor.h) | Tanner Helland 氏の黒体放射色の近似式 | 温度からRGBへの変換 |
+| [BlackbodyColor.h](https://github.com/rathiko/portfolio/blob/main/BlackHole-Simulation/02_StrongField/Gravitational-Lensing/BlackbodyColor.h) | Tanner Helland 氏の黒体放射色の近似式 | 温度からRGBへの変換 |
 | stb_image.h / stb_image_write.h | Sean Barrett 氏の stb ライブラリ | そのまま使用 |
 
 ## 生成AIの使用について
