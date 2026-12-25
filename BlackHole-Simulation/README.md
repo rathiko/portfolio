@@ -30,8 +30,7 @@
 
 ## 見てほしいコード
 
-[02_StrongField/〔メインのファイル名〕.cpp](Portfolio_README\BlackHole-Simulation\02_StrongField)
-
+[02_StrongField/〔メインのファイル名〕.cpp](BlackHole-Simulation/02_StrongField/Gravitational-Lensing/Gravitational-Lensing.cpp)
 - **traceRay**：RK4による光の軌道計算と、事象の地平面・降着円盤・遠方への脱出の判定。ブラックホールに近いほどステップ幅を細かくしています（`h = h0 / (1 + 6u²)`）。
 - **円盤との交差判定**：1ステップの前後で円盤面の上下が入れ替わったとき、線形補間で交差位置を求めています。
 - **降着円盤の色**：標準降着円盤モデルの温度分布、重力赤方偏移とドップラー効果を一つの赤方偏移因子 g で表し、観測温度から色と明るさを計算しています。
