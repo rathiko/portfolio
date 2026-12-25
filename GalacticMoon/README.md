@@ -25,7 +25,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| [BHOrbitPlayerComponent](Portfolio_README\GalacticMoon\Source_ゲーム作品①_GalacticMoon\SpaceShooting\BHOrbitPlayerComponent.cpp) | 固定タイムステップとRK4による軌道計算。加速度を関数（ラムダ）として受け取り、重力モデルと積分処理を分離 |
+| [BHOrbitPlayerComponent](https://github.com/rathiko/portfolio/blob/main/GalacticMoon/Source_%E3%82%B2%E3%83%BC%E3%83%A0%E4%BD%9C%E5%93%81%E2%91%A0_GalacticMoon/SpaceShooting/BHOrbitPlayerComponent.cpp) | 固定タイムステップとRK4による軌道計算。加速度を関数（ラムダ）として受け取り、重力モデルと積分処理を分離 |
 | [BlackHoleComponent](Portfolio_README\GalacticMoon\Source_ゲーム作品①_GalacticMoon\SpaceShooting\BlackHoleComponent.cpp) | 相対論的な補正項を含む加速度の計算 |
 | [GravityPawnMovement](Portfolio_README\GalacticMoon\Source_ゲーム作品①_GalacticMoon\SpaceShooting\GravityPawnMovement.h) | 標準の移動処理を拡張し、移動計算の前に重力を加える処理 |
 | [AsteroidSpawner](Portfolio_README\GalacticMoon\Source_ゲーム作品①_GalacticMoon\SpaceShooting\AsteroidSpawner.cpp) | Instanced Static Mesh による大量の障害物の配置と、距離に応じた表示の切り替え |
