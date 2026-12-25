@@ -23,7 +23,7 @@
 
 ## 見てほしいコード
 
-[ZeroGMotionComponent.h](\Portfolio_README\NewMoon\Source_ゲーム作品②_NewMoon\NewMoon) / [ZeroGMotionComponent.cpp](\Portfolio_README\NewMoon\Source_ゲーム作品②_NewMoon\NewMoon)
+[ZeroGMotionComponent.h](\Portfolio_README\NewMoon\Source_ゲーム作品②_NewMoon\NewMoon) / [ZeroGMotionComponent.cpp](https://github.com/rathiko/portfolio/blob/main/NewMoon/Source_%E3%82%B2%E3%83%BC%E3%83%A0%E4%BD%9C%E5%93%81%E2%91%A1_NewMoon/NewMoon/ZeroGMotionComponent.cpp)
 
 | 関数 | 内容 |
 |---|---|
