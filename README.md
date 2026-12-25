@@ -1,6 +1,6 @@
-# ポートフォリオ（〔氏名〕）
+# ポートフォリオ（〔平野 航成〕）
 
-〔〇〇大学 〇〇学部 〇〇学科 4年〕
+〔東海大学 理学部 物理学科 4年〕
 物理学を学びながら、C++による数値計算・物理シミュレーションと、Unreal Engine 5でのゲーム制作に取り組んでいます。
 「物理的に正しく、かつ軽く動く」ことを大切にしています。
 
@@ -18,15 +18,15 @@
 
 | 作品 | 動画 | 実行ファイル |
 |---|---|---|
-| GalacticMoon | 〔YouTube限定公開のURL〕 | 〔Google DriveのURL〕 |
-| NewMoon | 〔YouTube限定公開のURL〕 | 〔Google DriveのURL〕 |
-| BlackHole-Simulation | 〔出力アニメーションのURL〕 | ー |
+| GalacticMoon | 〔https://youtu.be/-tN0DdHrkYs〕 | 〔https://drive.google.com/drive/folders/1RI53VWFxiJwLNWhtKlau-v43S_akq0FG?usp=sharing〕 |
+| NewMoon | 〔https://youtu.be/T0Gcy8XtByw〕 | 〔https://drive.google.com/drive/folders/1j2-0aBWLp8I_RycE3aiS0VpCdLFu-Bvc?usp=sharing〕 |
+| BlackHole-Simulation | 〔https://drive.google.com/file/d/1-Q2DcXGXBmXAeN7KJvMTcXqmUL-1ftp3/view?usp=sharing〕 | ー |
 
 ## スキル
 
 - **言語**：C++、HLSL、Blueprint、Python（検証用）
 - **数学・物理**：ベクトル・行列、常微分方程式の数値解法（ルンゲ＝クッタ法）、剛体の衝突計算
-- **環境**：Unreal Engine 5.5、Visual Studio 2022、Git / GitHub
+- **環境**：Unreal Engine 5.5.4、Visual Studio 2022、Git / GitHub
 
 ## 生成AIの使用について
 
