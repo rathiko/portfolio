@@ -3,10 +3,10 @@
 無重力の宇宙ステーションを舞台にしたステルスミニゲームです。
 浮遊物の運動と衝突は、UE5の物理エンジン（Chaos）を使わず、力積で計算する自作のコンポーネントで処理しています。
 
-〔ゲーム画面のスクリーンショット：`![ゲーム画面](\Portfolio_README\NewMoon\Docs\GamePlay_NewMoon.png)
+〔ゲーム画面のスクリーンショット：`![ゲーム画面](https://github.com/rathiko/portfolio/blob/main/NewMoon/Docs/GamePlay_NewMoon.png)
 
 - **プレイ動画**：〔YouTube限定公開のURL〕
-- **説明資料**：[Docs/〔提出作品説明②_NewMoon〕.pdf](\Portfolio_README\NewMoon\Docs\提出作品説明②_NewMoon.pdf)
+- **説明資料**：[Docs/〔提出作品説明②_NewMoon〕.pdf](https://github.com/rathiko/portfolio/blob/main/NewMoon/Docs/%E6%8F%90%E5%87%BA%E4%BD%9C%E5%93%81%E8%AA%AC%E6%98%8E%E2%91%A1_NewMoon.pdf)
 
 ## 概要
 
