@@ -3,7 +3,7 @@
 惑星やブラックホールの重力を利用して宇宙を飛ぶ3Dシューティングゲームです。
 タイトル画面とミニゲームでは、光の軌道を数値計算するブラックホールをリアルタイムに描画しています。
 
-〔タイトル画面のスクリーンショット：`![タイトル画面](\Portfolio_README\GalacticMoon\Docs\GamePlay_GalacticMoon.png)〕
+〔ゲーム画面のスクリーンショット：`![ゲーム画面](https://github.com/rathiko/portfolio/blob/main/GalacticMoon/Docs/GamePlay_GalacticMoon.png)〕
 
 - **プレイ動画**：〔YouTube限定公開のURL〕
 - **説明資料**：[Docs/〔説明資料のファイル名〕.pdf](\Portfolio_README\GalacticMoon\Docs\提出作品説明①_GalacticMoon.pdf)
