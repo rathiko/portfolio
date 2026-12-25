@@ -5,7 +5,7 @@
 
 | 弱い重力場の近似 | 強い重力場のレイトレーシング |
 |---|---|
-| 〔`![弱い重力場](Portfolio_README\BlackHole-Simulation\Docs\weak.png)〕 | 〔`![強い重力場](Portfolio_README\BlackHole-Simulation\Docs\strong.png)〕 |
+| 〔`![弱い重力場](BlackHole-Simulation/01_WeakField/BHGravityLens)〕 | 〔`![強い重力場](Portfolio_README\BlackHole-Simulation\Docs\strong.png)〕 |
 
 - **出力アニメーション**：〔URL〕
 - **説明資料**：[Docs/〔説明資料のファイル名〕.pdf](Portfolio_README\BlackHole-Simulation\Docs\解説資料_ブラックホール_重力レンズシミュレーション.pdf)
