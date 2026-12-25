@@ -8,7 +8,7 @@
 | 〔`![弱い重力場](BlackHole-Simulation/01_WeakField/BHGravityLens)〕 | 〔`![強い重力場](Portfolio_README\BlackHole-Simulation\Docs\strong.png)〕 |
 
 - **出力アニメーション**：〔URL〕
-- **説明資料**：[Docs/〔説明資料のファイル名〕.pdf](Portfolio_README\BlackHole-Simulation\Docs\解説資料_ブラックホール_重力レンズシミュレーション.pdf)
+- **説明資料**：[Docs/〔説明資料のファイル名〕.pdf]([Portfolio_README\BlackHole-Simulation\Docs\解説資料_ブラックホール_重力レンズシミュレーション.pdf](https://github.com/rathiko/portfolio/blob/main/BlackHole-Simulation/Docs/%E8%A7%A3%E8%AA%AC%E8%B3%87%E6%96%99_%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9B%E3%83%BC%E3%83%AB_%E9%87%8D%E5%8A%9B%E3%83%AC%E3%83%B3%E3%82%BA%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.pdf))
 
 ## 概要
 
