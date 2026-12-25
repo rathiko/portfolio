@@ -50,7 +50,7 @@ GPUで毎フレーム計算するため、処理の重さとの両立に苦労�
 ## 参考にした資料
 
 - **BHOrbitPlayerComponent / BlackHoleComponent**：研究で使用していたPythonの軌道計算コード（〔出典〕）の計算式と考え方を参考に、C++で一から書き直しました。
-- **ブラックホールのマテリアル（HLSL）**：[BlackHole-Simulation](Portfolio_README\BlackHole-Simulation)（自作のC++コード）を移植したものです。参考元はそちらの README に記載しています。
+- **ブラックホールのマテリアル（HLSL）**：[BlackHole-Simulation](https://github.com/rathiko/portfolio/tree/main/BlackHole-Simulation)（自作のC++コード）を移植したものです。参考元はそちらの README に記載しています。
 - **温度からRGBへの変換**：Tanner Helland 氏が公開している黒体放射色の近似式を使用しています。
 
 ## 生成AIの使用について
