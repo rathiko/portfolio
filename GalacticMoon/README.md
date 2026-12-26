@@ -19,7 +19,7 @@
 | 動作確認 | Windows 11 |
 | ライブラリ | なし（UE5標準機能のみ。エフェクトは Niagara） |
 
-※3Dモデル・エフェクト・サウンドの一部に外部アセットを使用しています（説明資料に記載）。
+※3Dモデル・エフェクト・サウンドの一部に外部アセットを使用しています。操作方法と詳しい仕様は、説明資料((https://github.com/rathiko/portfolio/blob/main/GalacticMoon/Docs/%E6%8F%90%E5%87%BA%E4%BD%9C%E5%93%81%E8%AA%AC%E6%98%8E%E2%91%A0_GalacticMoon.pdf)に記載しています。
 
 ## 見てほしいコード
 
